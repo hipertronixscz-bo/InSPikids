@@ -284,6 +284,7 @@
       box-shadow: var(--shadow-soft);
       position: relative;
       transition: transform 0.3s ease;
+      cursor: zoom-in;
     }
     .hero-photo:hover { transform: translateY(-5px); }
     .hero-photo:nth-child(2) { margin-top: 34px; }
@@ -447,6 +448,7 @@
       border-radius: 22px;
       background: var(--sky-soft);
       overflow: hidden;
+      cursor: zoom-in;
     }
     .product-media img {
       width: 100%;
@@ -467,6 +469,27 @@
       padding: 6px 13px;
       border-radius: 999px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      pointer-events: none;
+    }
+    .zoom-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(27, 73, 115, 0.78);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-family: "Nunito", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0.9;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .product-media:hover .zoom-hint {
+      opacity: 1;
+      transform: scale(1.04);
     }
     .thumbs-row {
       display: flex;
@@ -604,7 +627,10 @@
       border-radius: 26px;
       padding: 12px;
       box-shadow: 0 18px 38px rgba(30, 58, 90, 0.12);
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
     }
+    .box-photo:hover { transform: translateY(-3px); }
     .box-photo img {
       width: 100%;
       border-radius: 18px;
@@ -815,6 +841,92 @@
       font-weight: 800;
     }
 
+    /* Visor Lightbox Pantalla Completa */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 24, 36, 0.9);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .lightbox.open {
+      display: flex;
+      animation: lbFade 0.18s ease;
+    }
+    @keyframes lbFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .lb-stage {
+      position: relative;
+      max-width: min(920px, 94vw);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .lb-stage img {
+      max-width: 92vw;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      background: #fff;
+    }
+    .lb-caption {
+      color: #eef5fc;
+      font-family: "Nunito", sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+    .lb-close,
+    .lb-nav {
+      position: fixed;
+      border: 0;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      backdrop-filter: blur(6px);
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .lb-close:hover,
+    .lb-nav:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    .lb-close {
+      top: 18px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    .lb-nav {
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+    .lb-nav.prev { left: 16px; }
+    .lb-nav.next { right: 16px; }
+    .lb-nav.hidden { display: none; }
+
     /* Botón flotante WhatsApp */
     .wa-float {
       position: fixed;
@@ -838,6 +950,9 @@
       .logo-img { height: 62px; }
       .nav-actions .btn-wa { display: none; }
       section { padding: 52px 0; }
+      .lb-nav { width: 38px; height: 38px; font-size: 1.35rem; }
+      .lb-nav.prev { left: 8px; }
+      .lb-nav.next { right: 8px; }
     }
   </style>
 </head>
@@ -912,11 +1027,11 @@
         </div>
 
         <div class="hero-visual">
-          <div class="hero-photo">
+          <div class="hero-photo" onclick="openSingleLightbox('img/roblox-gamer.jpeg', 'Modelo Roblox · Crema')">
             <img src="img/roblox-gamer.jpeg" alt="Modelo Roblox Crema" />
             <span class="hero-tag">Roblox · Crema</span>
           </div>
-          <div class="hero-photo">
+          <div class="hero-photo" onclick="openSingleLightbox('img/doomsday-epica.jpeg', 'Modelo Doomsday · Verde Pistacho')">
             <img src="img/doomsday-epica.jpeg" alt="Modelo Doomsday Verde Pistacho" />
             <span class="hero-tag">Doomsday · Pistacho</span>
           </div>
@@ -968,7 +1083,7 @@
         <div class="section-center">
           <span class="pill">Colección Actual</span>
           <h2>Elige su próximo look favorito</h2>
-          <p>Toca las miniaturas para ver cada foto real, selecciona polera, short o conjunto completo y elige la talla.</p>
+          <p>Toca cualquier foto para verla en pantalla completa, selecciona polera, short o conjunto completo y elige la talla.</p>
         </div>
 
         <div class="filters">
@@ -985,7 +1100,7 @@
     <section class="box-section" id="empaque">
       <div class="container">
         <div class="box-banner">
-          <div class="box-photo">
+          <div class="box-photo" onclick="openSingleLightbox('img/caja-inspikids.jpeg', 'Caja oficial InSPiKids · Urban Kids')">
             <img src="img/caja-inspikids.jpeg" alt="Caja oficial de entrega InSPiKids Urban Kids" />
           </div>
           <div>
@@ -1137,6 +1252,17 @@
     </div>
   </div>
 
+  <!-- Visor Lightbox Pantalla Completa -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de imágenes">
+    <button class="lb-close" id="lbClose" aria-label="Cerrar visor">✕</button>
+    <button class="lb-nav prev" id="lbPrev" aria-label="Foto anterior">‹</button>
+    <div class="lb-stage">
+      <img id="lbImg" src="" alt="" />
+      <div class="lb-caption" id="lbCaption"></div>
+    </div>
+    <button class="lb-nav next" id="lbNext" aria-label="Foto siguiente">›</button>
+  </div>
+
   <!-- Botón flotante WhatsApp -->
   <a id="floatWaBtn" class="btn btn-wa wa-float" target="_blank" rel="noopener">
     💬 WhatsApp 76022104
@@ -1226,9 +1352,10 @@
 
         return `
           <article class="product-card" data-id="${p.id}">
-            <div class="product-media">
+            <div class="product-media" onclick="openProductLightbox('${p.id}', ${st.imgIdx})">
               <img src="${activeImg}" alt="${p.name}" />
               <span class="tag-pill">${p.badge}</span>
+              <span class="zoom-hint">🔍 Ampliar</span>
             </div>
             <div class="thumbs-row">
               ${p.images.map((im, i) => `
@@ -1289,6 +1416,84 @@
     window.setVariant = (id, v) => { productState[id].variant = v; renderProducts(currentFilter); };
     window.setSize = (id, s) => { productState[id].size = s; renderProducts(currentFilter); };
 
+    /* =====================================================================
+       VISOR LIGHTBOX PANTALLA COMPLETA (con teclado y swipe táctil)
+       ===================================================================== */
+    const lbEl = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCaption = document.getElementById("lbCaption");
+    const lbPrev = document.getElementById("lbPrev");
+    const lbNext = document.getElementById("lbNext");
+    let lbImages = [];
+    let lbIdx = 0;
+
+    function renderLightbox() {
+      const item = lbImages[lbIdx];
+      if (!item) return;
+      lbImg.src = item.src;
+      lbImg.alt = item.caption;
+      lbCaption.textContent = lbImages.length > 1
+        ? `${item.caption} (${lbIdx + 1} / ${lbImages.length})`
+        : item.caption;
+      const single = lbImages.length <= 1;
+      lbPrev.classList.toggle("hidden", single);
+      lbNext.classList.toggle("hidden", single);
+    }
+
+    window.openProductLightbox = (id, startIdx = 0) => {
+      const p = CONFIG.products.find((x) => x.id === id);
+      if (!p) return;
+      lbImages = p.images.map((im) => ({
+        src: im.src,
+        caption: `${p.name} · ${im.label}`
+      }));
+      lbIdx = startIdx;
+      renderLightbox();
+      lbEl.classList.add("open");
+      document.body.style.overflow = "hidden";
+    };
+
+    window.openSingleLightbox = (src, caption) => {
+      lbImages = [{ src, caption }];
+      lbIdx = 0;
+      renderLightbox();
+      lbEl.classList.add("open");
+      document.body.style.overflow = "hidden";
+    };
+
+    function closeLightbox() {
+      lbEl.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function stepLightbox(delta) {
+      if (lbImages.length <= 1) return;
+      lbIdx = (lbIdx + delta + lbImages.length) % lbImages.length;
+      renderLightbox();
+    }
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    lbPrev.addEventListener("click", (e) => { e.stopPropagation(); stepLightbox(-1); });
+    lbNext.addEventListener("click", (e) => { e.stopPropagation(); stepLightbox(1); });
+    lbEl.addEventListener("click", (e) => { if (e.target === lbEl) closeLightbox(); });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lbEl.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
+
+    let touchStartX = 0;
+    lbEl.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    lbEl.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) stepLightbox(diff > 0 ? -1 : 1);
+    }, { passive: true });
+
+    /* =====================================================================
+       CARRITO DE COMPRAS
+       ===================================================================== */
     window.addToCart = (id) => {
       const p = CONFIG.products.find((x) => x.id === id);
       const st = productState[id];

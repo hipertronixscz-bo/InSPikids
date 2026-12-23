@@ -3,26 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InSPiKids · Urban Kids | Poleras y Conjuntos Oversize para Niños</title>
+  <title>InSPiKids · Urban Kids | Ropa Oversize para Niños</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fafaf8;
+      --bg: #fdf9f3;
+      --bg-soft: #f7efe2;
       --surface: #ffffff;
-      --ink: #111315;
-      --muted: #5a6068;
-      --line: #e6e4de;
-      --cream: #f4efe6;
-      --sage: #8fb299;
-      --sage-dark: #144d31;
-      --emerald: #177a42;
-      --crimson: #b91c1c;
-      --gold: #d4af37;
-      --wa: #16a34a;
-      --radius: 18px;
-      --shadow: 0 12px 32px rgba(17, 19, 21, 0.08);
+      --ink: #2b2623;
+      --muted: #70665e;
+      --line: #eee4d5;
+      --sage: #7fa68a;
+      --sage-dark: #3f6f52;
+      --sage-soft: #eaf2ec;
+      --peach: #e58f65;
+      --peach-soft: #fceee6;
+      --butter: #f6d57a;
+      --butter-soft: #fef6de;
+      --wa: #22a455;
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+      --shadow-soft: 0 14px 38px rgba(87, 68, 48, 0.08);
+      --shadow-hover: 0 20px 44px rgba(87, 68, 48, 0.13);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,48 +36,53 @@
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.6;
+      overflow-x: hidden;
     }
 
     h1, h2, h3, h4, .brand-font {
-      font-family: "Montserrat", system-ui, sans-serif;
+      font-family: "Nunito", system-ui, sans-serif;
+      line-height: 1.18;
     }
 
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
 
     .container {
-      width: min(1180px, 92%);
+      width: min(1140px, 92%);
       margin: 0 auto;
     }
 
-    /* Banner superior */
+    /* Cinta superior amigable */
     .topbar {
-      background: var(--ink);
-      color: #fff;
-      font-size: 0.82rem;
+      background: var(--sage-dark);
+      color: #fffdf8;
+      font-size: 0.84rem;
       text-align: center;
-      padding: 8px 14px;
+      padding: 10px 16px;
       font-weight: 600;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
     }
-    .topbar span { color: var(--gold); }
+    .topbar strong {
+      color: var(--butter);
+      font-weight: 800;
+    }
 
-    /* Header */
+    /* Navegación flotante suave */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
+      background: rgba(253, 249, 243, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(238, 228, 213, 0.8);
     }
     .nav-wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 6px 0;
+      padding: 10px 0;
     }
     .logo-link {
       display: flex;
@@ -80,28 +90,32 @@
       gap: 10px;
     }
     .logo-img {
-      height: 68px;
+      height: 60px;
       width: auto;
       object-fit: contain;
-      display: block;
+      border-radius: 12px;
     }
     .logo-fallback {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-family: "Montserrat", sans-serif;
+      gap: 6px;
+      font-family: "Nunito", sans-serif;
       font-weight: 900;
-      font-size: 1.2rem;
-      letter-spacing: -0.02em;
+      font-size: 1.35rem;
+      color: var(--ink);
     }
     nav {
       display: flex;
       align-items: center;
-      gap: 20px;
-      font-size: 0.92rem;
+      gap: 24px;
+      font-size: 0.94rem;
       font-weight: 600;
+      color: var(--muted);
     }
-    nav a:hover { color: var(--emerald); }
+    nav a {
+      transition: color 0.2s ease;
+    }
+    nav a:hover { color: var(--sage-dark); }
 
     .nav-actions {
       display: flex;
@@ -117,237 +131,304 @@
       border: 0;
       cursor: pointer;
       border-radius: 999px;
-      padding: 11px 20px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+      padding: 12px 22px;
+      font-family: "Nunito", sans-serif;
+      font-weight: 800;
+      font-size: 0.94rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
-    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
-    .btn-dark { background: var(--ink); color: #fff; }
-    .btn-wa { background: var(--wa); color: #fff; }
-    .btn-outline {
-      background: #fff;
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--peach);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(229, 143, 101, 0.35);
+    }
+    .btn-primary:hover { background: #dc7e51; }
+    .btn-sage {
+      background: var(--sage-dark);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(63, 111, 82, 0.25);
+    }
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(34, 164, 85, 0.28);
+    }
+    .btn-soft {
+      background: var(--surface);
       color: var(--ink);
-      border: 1.5px solid var(--ink);
+      border: 1.5px solid var(--line);
+      box-shadow: 0 4px 14px rgba(87, 68, 48, 0.05);
+    }
+    .btn-soft:hover {
+      border-color: var(--sage);
+      background: var(--sage-soft);
     }
 
     .cart-badge {
-      background: var(--crimson);
+      background: var(--peach);
       color: #fff;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      min-width: 20px;
-      height: 20px;
+      min-width: 22px;
+      height: 22px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0 5px;
+      padding: 0 6px;
     }
 
-    /* Hero */
+    /* Hero cálido y editorial boutique */
     .hero {
-      padding: 46px 0 36px;
-      background: radial-gradient(circle at 85% 20%, rgba(143, 178, 153, 0.24), transparent 46%),
-                  radial-gradient(circle at 12% 80%, rgba(212, 175, 55, 0.14), transparent 40%),
-                  var(--cream);
-      border-bottom: 1px solid var(--line);
+      padding: 52px 0 64px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(246, 213, 122, 0.32), transparent 36%),
+        radial-gradient(circle at 88% 22%, rgba(127, 166, 138, 0.28), transparent 40%),
+        radial-gradient(circle at 75% 88%, rgba(229, 143, 101, 0.2), transparent 35%),
+        var(--bg);
     }
     .hero-grid {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
-      gap: 34px;
+      gap: 44px;
       align-items: center;
     }
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
+      gap: 7px;
+      padding: 7px 16px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-family: "Nunito", sans-serif;
+      font-size: 0.82rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      background: var(--sage-dark);
-      color: #fff;
-      margin-bottom: 14px;
+      background: var(--peach-soft);
+      color: #b85d32;
+      margin-bottom: 18px;
     }
     .hero h1 {
-      font-size: clamp(2rem, 4.1vw, 3.3rem);
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      margin-bottom: 14px;
+      font-size: clamp(2.25rem, 4.4vw, 3.55rem);
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span {
+      color: var(--sage-dark);
+      position: relative;
+      display: inline-block;
     }
     .hero p {
       color: var(--muted);
-      font-size: 1.04rem;
-      max-width: 52ch;
-      margin-bottom: 16px;
+      font-size: 1.06rem;
+      max-width: 48ch;
+      margin-bottom: 24px;
     }
-    .price-pills {
+    .price-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 28px;
     }
-    .price-pill {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.84rem;
-      font-weight: 700;
+    .price-chip {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 18px rgba(87, 68, 48, 0.05);
+    }
+    .price-chip small {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .price-chip strong {
+      font-family: "Nunito", sans-serif;
+      font-size: 1.08rem;
+      font-weight: 900;
       color: var(--ink);
+    }
+    .price-chip.featured {
+      background: var(--butter-soft);
+      border-color: var(--butter);
     }
     .hero-ctas {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 26px;
     }
-    .hero-stats {
+    .hero-perks {
       display: flex;
       flex-wrap: wrap;
       gap: 18px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      color: var(--ink);
+      color: var(--muted);
     }
-    .hero-visual-grid {
+
+    /* Composición visual suave en el Hero */
+    .hero-visual {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 18px;
+      align-items: start;
     }
-    .hero-card {
-      background: #fff;
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--line);
-      aspect-ratio: 4 / 5;
+    .hero-photo {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      box-shadow: var(--shadow-soft);
       position: relative;
+      transition: transform 0.3s ease;
     }
-    .hero-card img {
+    .hero-photo:hover { transform: translateY(-4px); }
+    .hero-photo:nth-child(2) { margin-top: 32px; }
+    .hero-photo img {
       width: 100%;
-      height: 100%;
+      aspect-ratio: 4 / 5;
       object-fit: cover;
+      border-radius: 20px;
     }
-    .hero-card-label {
+    .hero-tag {
       position: absolute;
-      left: 10px;
-      bottom: 10px;
-      background: rgba(17, 19, 21, 0.84);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
+      left: 20px;
+      bottom: 20px;
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(8px);
+      color: var(--ink);
+      font-family: "Nunito", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 6px 14px;
       border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
     }
 
-    /* Secciones */
-    section { padding: 62px 0; }
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 26px;
+    /* Encabezados de sección centrados y amplios */
+    section { padding: 72px 0; }
+    .section-center {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 38px;
     }
-    .section-head h2 {
-      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
-      letter-spacing: -0.02em;
+    .section-center .pill { margin-bottom: 12px; }
+    .section-center h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 900;
+      margin-bottom: 10px;
     }
-    .section-head p { color: var(--muted); max-width: 60ch; }
+    .section-center p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
 
-    /* Filtros */
+    /* Filtros estilo pastillas */
     .filters {
       display: flex;
+      justify-content: center;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
+      gap: 10px;
+      margin-bottom: 34px;
     }
     .filter-btn {
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink);
-      padding: 8px 16px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 10px 20px;
       border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.85rem;
+      font-family: "Nunito", sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .filter-btn.active {
-      background: var(--ink);
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--sage-dark);
       color: #fff;
-      border-color: var(--ink);
+      border-color: var(--sage-dark);
     }
 
-    /* Catálogo */
+    /* Tarjetas de producto boutique */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
+      gap: 30px;
     }
     .product-card {
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-soft);
       display: flex;
       flex-direction: column;
+      gap: 14px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
     }
     .product-media {
       position: relative;
       aspect-ratio: 4 / 5;
-      background: #f0eee9;
+      border-radius: 22px;
+      background: var(--bg-soft);
       overflow: hidden;
     }
     .product-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.3s ease;
+      transition: transform 0.35s ease;
     }
-    .product-card:hover .product-media img { transform: scale(1.02); }
+    .product-card:hover .product-media img { transform: scale(1.03); }
     .tag-pill {
       position: absolute;
-      top: 12px;
-      left: 12px;
-      background: var(--crimson);
-      color: #fff;
-      font-size: 0.72rem;
+      top: 14px;
+      left: 14px;
+      background: rgba(255, 253, 248, 0.94);
+      color: var(--sage-dark);
+      font-family: "Nunito", sans-serif;
+      font-size: 0.76rem;
       font-weight: 800;
-      padding: 5px 11px;
+      padding: 6px 13px;
       border-radius: 999px;
-      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
     .thumbs-row {
       display: flex;
-      gap: 8px;
-      padding: 10px 16px 0;
+      gap: 10px;
+      padding: 2px 4px 0;
       overflow-x: auto;
     }
     .thumb {
-      width: 58px;
-      height: 72px;
-      border-radius: 10px;
+      width: 60px;
+      height: 74px;
+      border-radius: 14px;
       overflow: hidden;
-      border: 2px solid transparent;
+      border: 2.5px solid transparent;
       cursor: pointer;
       flex-shrink: 0;
-      background: #f0eee9;
+      background: var(--bg-soft);
+      opacity: 0.78;
+      transition: all 0.18s ease;
     }
-    .thumb.active { border-color: var(--ink); }
+    .thumb.active, .thumb:hover {
+      border-color: var(--peach);
+      opacity: 1;
+    }
     .thumb img { width: 100%; height: 100%; object-fit: cover; }
 
     .product-body {
-      padding: 18px 20px 22px;
+      padding: 4px 8px 8px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 16px;
       flex: 1;
     }
     .product-title-row {
@@ -356,22 +437,38 @@
       align-items: flex-start;
       gap: 12px;
     }
-    .product-title-row h3 { font-size: 1.18rem; }
-    .price {
-      font-family: "Montserrat", sans-serif;
+    .product-title-row h3 {
+      font-size: 1.32rem;
       font-weight: 900;
-      font-size: 1.2rem;
+      color: var(--ink);
+    }
+    .product-color {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .price-pill-card {
+      background: var(--sage-soft);
       color: var(--sage-dark);
+      font-family: "Nunito", sans-serif;
+      font-weight: 900;
+      font-size: 1.24rem;
+      padding: 6px 14px;
+      border-radius: 14px;
       white-space: nowrap;
     }
-    .product-desc { color: var(--muted); font-size: 0.9rem; }
-    .selector-label {
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    .product-desc {
       color: var(--muted);
-      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+    .selector-label {
+      font-family: "Nunito", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 8px;
       display: block;
     }
     .option-row {
@@ -380,26 +477,22 @@
       gap: 8px;
     }
     .opt-btn {
-      padding: 7px 14px;
-      border-radius: 10px;
+      padding: 9px 15px;
+      border-radius: 14px;
       border: 1.5px solid var(--line);
-      background: #fff;
-      font-weight: 700;
-      font-size: 0.84rem;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Nunito", sans-serif;
+      font-weight: 800;
+      font-size: 0.86rem;
       cursor: pointer;
+      transition: all 0.16s ease;
     }
+    .opt-btn:hover { border-color: var(--sage); }
     .opt-btn.active {
-      border-color: var(--ink);
-      background: var(--ink);
+      border-color: var(--sage-dark);
+      background: var(--sage-dark);
       color: #fff;
-    }
-    .custom-input {
-      width: 100%;
-      border: 1.5px solid var(--line);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-family: inherit;
-      font-size: 0.88rem;
     }
     .product-actions {
       display: grid;
@@ -409,145 +502,176 @@
       padding-top: 6px;
     }
 
-    /* Empaque Oficial */
+    /* Sección Caja Oficial cálida y acogedora */
     .box-section {
-      background: #111315;
-      color: #fff;
+      padding: 40px 0;
     }
-    .box-grid {
+    .box-banner {
+      background: var(--bg-soft);
+      border-radius: 36px;
+      padding: 40px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 34px;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 42px;
       align-items: center;
+      box-shadow: var(--shadow-soft);
     }
     .box-photo {
-      background: #f5f5f3;
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      background: #fff;
+      border-radius: 26px;
+      padding: 12px;
+      box-shadow: 0 16px 36px rgba(87, 68, 48, 0.1);
     }
-    .box-photo img { width: 100%; height: auto; object-fit: cover; }
+    .box-photo img {
+      width: 100%;
+      border-radius: 18px;
+      object-fit: cover;
+    }
     .box-features {
       list-style: none;
       display: grid;
-      gap: 12px;
-      margin: 20px 0 24px;
+      gap: 14px;
+      margin: 22px 0 28px;
     }
     .box-features li {
       display: flex;
-      gap: 10px;
+      gap: 12px;
       align-items: flex-start;
-      color: #e5e7eb;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 0.93rem;
+      color: var(--ink);
+    }
+    .box-icon {
+      font-size: 1.2rem;
+      line-height: 1.3;
     }
 
-    /* Guía de tallas y cuidados */
-    .tabs {
+    /* Sección Tallas disponibles & Cuidados */
+    .size-pills-wrap {
       display: flex;
+      justify-content: center;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    .tab-btn {
-      border: 1.5px solid var(--line);
-      background: #fff;
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.88rem;
-    }
-    .tab-btn.active {
-      background: var(--sage-dark);
-      color: #fff;
-      border-color: var(--sage-dark);
-    }
-    .tab-panel {
-      display: none;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-      overflow-x: auto;
-    }
-    .tab-panel.active { display: block; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-    }
-    th, td {
-      padding: 12px 10px;
-      border-bottom: 1px solid var(--line);
-      text-align: left;
-    }
-    th {
-      background: #f6f5f2;
-      font-family: "Montserrat", sans-serif;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-    .care-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 14px;
+      margin-bottom: 42px;
     }
-    .care-item {
-      background: #f8f7f4;
-      border-radius: 14px;
-      padding: 16px;
-      border: 1px solid var(--line);
+    .size-card {
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 18px 28px;
+      text-align: center;
+      min-width: 126px;
+      box-shadow: var(--shadow-soft);
+      border: 1.5px solid var(--line);
     }
-    .care-item h4 { margin-bottom: 6px; font-size: 0.96rem; }
-    .care-item p { font-size: 0.88rem; color: var(--muted); }
+    .size-card strong {
+      display: block;
+      font-family: "Nunito", sans-serif;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--sage-dark);
+    }
+    .size-card span {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
 
-    /* Beneficios / Políticas y Ubicación */
+    .care-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .care-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      border: 1.5px solid var(--line);
+    }
+    .care-emoji {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      background: var(--butter-soft);
+    }
+    .care-card:nth-child(2) .care-emoji { background: var(--sage-soft); }
+    .care-card:nth-child(3) .care-emoji { background: var(--peach-soft); }
+    .care-card:nth-child(4) .care-emoji { background: #edf3f8; }
+    .care-card h4 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .care-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Confianza / Ubicación */
     .trust-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      gap: 18px;
     }
     .trust-card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 20px;
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+      border: 1.5px solid var(--line);
     }
-    .trust-card h4 { margin-bottom: 6px; font-size: 1rem; }
-    .trust-card p { font-size: 0.86rem; color: var(--muted); }
+    .trust-card h4 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .trust-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
     .maps-link {
       display: inline-block;
-      margin-top: 8px;
-      font-weight: 700;
-      font-size: 0.84rem;
-      color: var(--sage-dark);
+      margin-top: 10px;
+      font-family: "Nunito", sans-serif;
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--peach);
       text-decoration: underline;
     }
 
-    /* Footer */
+    /* Footer suave */
     footer {
-      background: #111315;
-      color: #d1d5db;
-      padding: 36px 0 26px;
-      font-size: 0.88rem;
+      background: var(--sage-dark);
+      color: #f3f7f4;
+      padding: 44px 0 30px;
+      margin-top: 32px;
+      border-radius: 36px 36px 0 0;
+      font-size: 0.9rem;
     }
     .footer-wrap {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-      padding-bottom: 18px;
-      margin-bottom: 16px;
+      gap: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      padding-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     /* Drawer Carrito */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(17, 19, 21, 0.5);
+      background: rgba(43, 38, 35, 0.42);
+      backdrop-filter: blur(4px);
       display: none;
       justify-content: flex-end;
       z-index: 60;
@@ -555,20 +679,23 @@
     .drawer-backdrop.open { display: flex; }
     .drawer {
       width: min(420px, 95vw);
-      background: #fff;
+      background: var(--bg);
       height: 100%;
       display: flex;
       flex-direction: column;
-      padding: 22px;
-      gap: 14px;
+      padding: 24px;
+      gap: 16px;
+      border-radius: 28px 0 0 28px;
+      box-shadow: -12px 0 40px rgba(43, 38, 35, 0.15);
     }
     .drawer-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--line);
+      padding-bottom: 14px;
     }
+    .drawer-head h3 { font-size: 1.3rem; font-weight: 900; }
     .cart-items {
       flex: 1;
       overflow-y: auto;
@@ -577,53 +704,59 @@
       align-content: start;
     }
     .cart-item {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
       display: grid;
       gap: 6px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
     .qty-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-top: 4px;
     }
     .qty-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
       cursor: pointer;
       font-weight: 800;
     }
 
-    /* WhatsApp Flotante */
+    /* Botón flotante WhatsApp */
     .wa-float {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
+      right: 20px;
+      bottom: 20px;
       z-index: 50;
-      box-shadow: 0 10px 26px rgba(22, 163, 74, 0.35);
     }
 
-    @media (max-width: 920px) {
-      .hero-grid, .box-grid, .products-grid { grid-template-columns: 1fr; }
-      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 960px) {
+      .hero-grid, .box-banner, .products-grid { grid-template-columns: 1fr; }
+      .care-grid, .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .box-banner { padding: 26px; border-radius: 28px; }
+      .hero-photo:nth-child(2) { margin-top: 0; }
       nav { display: none; }
     }
-    @media (max-width: 520px) {
-      .trust-grid { grid-template-columns: 1fr; }
+    @media (max-width: 560px) {
+      .care-grid, .trust-grid { grid-template-columns: 1fr; }
       .product-actions { grid-template-columns: 1fr; }
-      .logo-img { height: 54px; }
+      .logo-img { height: 48px; }
+      .nav-actions .btn-wa { display: none; }
+      section { padding: 52px 0; }
     }
   </style>
 </head>
 <body>
 
   <div class="topbar">
-    📦 Entrega en caja oficial <span>InSpKids · Urban Kids</span> en Santa Cruz · Polera <span>Bs 120</span> · Solo short <span>Bs 45</span> · Conjunto <span>Bs 150</span> (ahorras Bs 15)
+    Entrega en caja oficial <strong>InSPiKids · Urban Kids</strong> en Santa Cruz · Polera <strong>Bs 120</strong> · Short <strong>Bs 45</strong> · Conjunto <strong>Bs 150</strong> (ahorras Bs 15)
   </div>
 
   <header>
@@ -636,23 +769,23 @@
           onerror="this.style.display='none'; document.getElementById('logoTextFallback').style.display='inline-flex';"
         />
         <span id="logoTextFallback" class="logo-fallback" style="display:none;">
-          In<span style="color:var(--sage-dark)">SP</span>iKids <small style="font-size:0.65rem;color:var(--muted);">URBAN KIDS</small>
+          In<span style="color:var(--sage-dark)">SP</span>iKids
         </span>
       </a>
 
       <nav>
-        <a href="#catalogo">Catálogo</a>
-        <a href="#empaque">Caja Oficial</a>
+        <a href="#catalogo">Colección</a>
+        <a href="#empaque">Caja de Regalo</a>
         <a href="#tallas">Tallas y Cuidado</a>
-        <a href="#politicas">Ubicación y Envíos</a>
+        <a href="#politicas">Ubicación</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="btn btn-outline" id="openCartBtn">
+        <button class="btn btn-soft" id="openCartBtn">
           🛒 Carrito <span class="cart-badge" id="cartCount">0</span>
         </button>
         <a class="btn btn-wa" id="headerWaBtn" target="_blank" rel="noopener">
-          WhatsApp 76022104
+          WhatsApp
         </a>
       </div>
     </div>
@@ -663,35 +796,47 @@
     <section class="hero" id="inicio">
       <div class="container hero-grid">
         <div>
-          <span class="pill">Santa Cruz · Stock Limitado</span>
-          <h1>Ropa urbana <span style="color:var(--sage-dark);">oversize</span> para niños, lista para regalar</h1>
+          <span class="pill">✨ Ropa infantil oversize · Santa Cruz</span>
+          <h1>Comodidad suave y estilo <span>urbano</span> para los más pequeños</h1>
           <p>
-            Poleras y conjuntos infantiles en algodón suave de excelente caída, corte oversize real en tallas <strong>2, 4, 6 y 8</strong> y entrega impecable en nuestra caja oficial <strong>InSpKids · Urban Kids</strong>.
+            Poleras y conjuntos infantiles en algodón suave de excelente caída, corte oversize real en tallas <strong>2, 4, 6 y 8</strong>, listos para regalar en nuestra caja oficial <strong>InSPiKids</strong>.
           </p>
-          <div class="price-pills">
-            <span class="price-pill">Polera sola: Bs 120</span>
-            <span class="price-pill">Solo short: Bs 45</span>
-            <span class="price-pill">Conjunto completo: Bs 150 (ahorras Bs 15)</span>
+
+          <div class="price-strip">
+            <div class="price-chip">
+              <small>Polera sola</small>
+              <strong>Bs 120</strong>
+            </div>
+            <div class="price-chip">
+              <small>Solo short</small>
+              <strong>Bs 45</strong>
+            </div>
+            <div class="price-chip featured">
+              <small>Conjunto completo</small>
+              <strong>Bs 150 · Ahorras Bs 15</strong>
+            </div>
           </div>
+
           <div class="hero-ctas">
-            <a href="#catalogo" class="btn btn-dark">Ver modelos y pedir</a>
-            <a href="#tallas" class="btn btn-outline">Tabla de medidas (cm)</a>
+            <a href="#catalogo" class="btn btn-primary">Ver colección</a>
+            <a href="#empaque" class="btn btn-soft">Conocer la caja oficial</a>
           </div>
-          <div class="hero-stats">
-            <span>✅ Algodón suave</span>
-            <span>✅ Tallas 2, 4, 6 y 8</span>
-            <span>✅ Pago QR / Contraentrega</span>
+
+          <div class="hero-perks">
+            <span>🌿 Algodón suave</span>
+            <span>📦 Caja de regalo incluida</span>
+            <span>💳 QR / Contraentrega</span>
           </div>
         </div>
 
-        <div class="hero-visual-grid">
-          <div class="hero-card">
-            <img src="img/roblox-gamer.jpeg" alt="Modelo Roblox Crema - Navidad Gamer" />
-            <span class="hero-card-label">Roblox · Crema</span>
+        <div class="hero-visual">
+          <div class="hero-photo">
+            <img src="img/roblox-gamer.jpeg" alt="Modelo Roblox Crema" />
+            <span class="hero-tag">Roblox · Crema</span>
           </div>
-          <div class="hero-card">
-            <img src="img/doomsday-epica.jpeg" alt="Modelo Doomsday Verde Pistacho - Navidad Épica" />
-            <span class="hero-card-label">Doomsday · Pistacho</span>
+          <div class="hero-photo">
+            <img src="img/doomsday-epica.jpeg" alt="Modelo Doomsday Verde Pistacho" />
+            <span class="hero-tag">Doomsday · Pistacho</span>
           </div>
         </div>
       </div>
@@ -700,45 +845,55 @@
     <!-- Catálogo -->
     <section id="catalogo">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Catálogo InSPiKids</h2>
-            <p>Alterna entre las fotos reales de cada modelo, elige <strong>Polera sola (Bs 120)</strong>, <strong>Solo short (Bs 45)</strong> o <strong>Conjunto + Short (Bs 150)</strong>, selecciona tu talla oversize y agrega personalización opcional en DTF (+Bs 25).</p>
-          </div>
+        <div class="section-center">
+          <span class="pill" style="background:var(--sage-soft); color:var(--sage-dark);">Colección Actual</span>
+          <h2>Elige su próximo look favorito</h2>
+          <p>Toca las miniaturas para ver cada detalle real, elige entre polera, short o conjunto completo y selecciona la talla.</p>
         </div>
 
         <div class="filters">
-          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn active" data-filter="todos">Ver todos</button>
           <button class="filter-btn" data-filter="roblox">Roblox Crema</button>
-          <button class="filter-btn" data-filter="doomsday">Doomsday Verde Pistacho</button>
+          <button class="filter-btn" data-filter="doomsday">Doomsday Pistacho</button>
         </div>
 
         <div class="products-grid" id="productsGrid"></div>
       </div>
     </section>
 
-    <!-- Caja Oficial -->
+    <!-- Empaque Oficial -->
     <section class="box-section" id="empaque">
-      <div class="container box-grid">
-        <div class="box-photo">
-          <img src="img/caja-inspikids.jpeg" alt="Caja oficial de entrega InSpKids Urban Kids" />
-        </div>
-        <div>
-          <span class="pill" style="background:var(--gold); color:#111;">Presentación de Regalo</span>
-          <h2 style="font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:12px;">
-            Entrega impecable en caja oficial InSpKids
-          </h2>
-          <p style="color:#d1d5db;">
-            Cada pedido sale listo para entregar bajo el árbol o en cumpleaños, sin que pierdas tiempo buscando bolsa o envoltura.
-          </p>
-          <ul class="box-features">
-            <li>📦 <span><strong>Caja rígida blanca y negra</strong> con el cubo isométrico <strong>SP · InSpKids Urban Kids</strong> y detalles urbanos.</span></li>
-            <li>✨ <span><strong>Prendas listas para estrenar:</strong> dobladas con presentación cuidada e interior de papel seda.</span></li>
-            <li>🏷️ <span><strong>Personalización opcional:</strong> agrega el nombre del niño en DTF (+Bs 25) para un regalo aún más especial.</span></li>
-          </ul>
-          <a id="boxWaBtn" class="btn btn-wa" target="_blank" rel="noopener">
-            Consultar stock con caja oficial
-          </a>
+      <div class="container">
+        <div class="box-banner">
+          <div class="box-photo">
+            <img src="img/caja-inspikids.jpeg" alt="Caja oficial de entrega InSPiKids Urban Kids" />
+          </div>
+          <div>
+            <span class="pill" style="background:var(--butter-soft); color:#8d6812;">🎁 Listo para regalar</span>
+            <h2 style="font-size:clamp(1.7rem,3vw,2.3rem); font-weight:900; margin-bottom:12px;">
+              Una presentación especial desde el primer momento
+            </h2>
+            <p style="color:var(--muted);">
+              Cada prenda sale cuidadosamente doblada dentro de nuestra caja oficial <strong>InSPiKids · Urban Kids</strong>, ideal para sorprender en cumpleaños o fechas especiales.
+            </p>
+            <ul class="box-features">
+              <li>
+                <span class="box-icon">📦</span>
+                <span><strong>Caja oficial InSPiKids:</strong> diseño urbano limpio con el sello de la marca listo para entregar.</span>
+              </li>
+              <li>
+                <span class="box-icon">✨</span>
+                <span><strong>Doblado impecable:</strong> prendas listas para estrenar con presentación cuidada e interior de papel seda.</span>
+              </li>
+              <li>
+                <span class="box-icon">💬</span>
+                <span><strong>Te ayudamos a elegir:</strong> consúltanos disponibilidad por talla antes de confirmar tu pedido.</span>
+              </li>
+            </ul>
+            <a id="boxWaBtn" class="btn btn-sage" target="_blank" rel="noopener">
+              Consultar stock disponible
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -746,90 +901,63 @@
     <!-- Tallas y Cuidados -->
     <section id="tallas">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Guía de Tallas y Cuidado</h2>
-            <p>Medidas referenciales en centímetros para corte infantil <strong>oversize</strong> (tolerancia aprox. ±1 a 2 cm). Puedes confirmar el calce exacto por WhatsApp antes de tu compra.</p>
+        <div class="section-center">
+          <span class="pill" style="background:var(--butter-soft); color:#8d6812;">Tallas y Cuidados</span>
+          <h2>Corte cómodo para jugar todo el día</h2>
+          <p>Trabajamos tallas infantiles oversize reales. Si dudas entre dos tallas, escríbenos por WhatsApp y te asesoramos encantados.</p>
+        </div>
+
+        <div class="size-pills-wrap">
+          <div class="size-card">
+            <strong>T2</strong>
+            <span>Aprox. 2–3 años</span>
+          </div>
+          <div class="size-card">
+            <strong>T4</strong>
+            <span>Aprox. 3–5 años</span>
+          </div>
+          <div class="size-card">
+            <strong>T6</strong>
+            <span>Aprox. 5–7 años</span>
+          </div>
+          <div class="size-card">
+            <strong>T8</strong>
+            <span>Aprox. 7–9 años</span>
           </div>
         </div>
 
-        <div class="tabs">
-          <button class="tab-btn active" data-tab="polera">Polera Oversize</button>
-          <button class="tab-btn" data-tab="short">Short del Conjunto</button>
-          <button class="tab-btn" data-tab="cuidado">Lavado y Cuidado (DTF / Serigrafía)</button>
-        </div>
-
-        <div class="tab-panel active" id="tab-polera">
-          <table>
-            <thead>
-              <tr>
-                <th>Talla</th>
-                <th>Edad ref.</th>
-                <th>Ancho pecho</th>
-                <th>Largo total</th>
-                <th>Hombro a hombro</th>
-                <th>Manga</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>2</strong></td><td>~2–3 años</td><td>~34–36 cm</td><td>~40–42 cm</td><td>~34–36 cm</td><td>~13–14 cm</td></tr>
-              <tr><td><strong>4</strong></td><td>~3–5 años</td><td>~37–39 cm</td><td>~44–46 cm</td><td>~37–39 cm</td><td>~14–16 cm</td></tr>
-              <tr><td><strong>6</strong></td><td>~5–7 años</td><td>~40–42 cm</td><td>~49–51 cm</td><td>~40–42 cm</td><td>~16–17 cm</td></tr>
-              <tr><td><strong>8</strong></td><td>~7–9 años</td><td>~43–46 cm</td><td>~53–56 cm</td><td>~43–45 cm</td><td>~17–19 cm</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="tab-panel" id="tab-short">
-          <table>
-            <thead>
-              <tr>
-                <th>Talla</th>
-                <th>Cintura sin estirar</th>
-                <th>Cintura estirada (aprox.)</th>
-                <th>Largo lateral</th>
-                <th>Ancho pierna</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>2</strong></td><td>~21–22 cm</td><td>~28–30 cm</td><td>~28–30 cm</td><td>~17–18 cm</td></tr>
-              <tr><td><strong>4</strong></td><td>~22–24 cm</td><td>~30–33 cm</td><td>~31–33 cm</td><td>~18–20 cm</td></tr>
-              <tr><td><strong>6</strong></td><td>~24–26 cm</td><td>~33–36 cm</td><td>~34–37 cm</td><td>~20–22 cm</td></tr>
-              <tr><td><strong>8</strong></td><td>~26–28 cm</td><td>~36–39 cm</td><td>~38–41 cm</td><td>~22–24 cm</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="tab-panel" id="tab-cuidado">
-          <div class="care-list">
-            <div class="care-item">
-              <h4>1. Lava del revés</h4>
-              <p>Voltea siempre la polera y el short antes de lavar para proteger el estampado de la fricción.</p>
-            </div>
-            <div class="care-item">
-              <h4>2. Agua fría o tibia</h4>
-              <p>Usa agua fría (máx. ~30 °C) y detergente suave. Sin lavandina ni cloro sobre el diseño.</p>
-            </div>
-            <div class="care-item">
-              <h4>3. Secado a la sombra</h4>
-              <p>Evita secadora caliente y sol directo prolongado para conservar la suavidad del algodón.</p>
-            </div>
-            <div class="care-item">
-              <h4>4. Plancha solo del revés</h4>
-              <p>Temperatura baja y nunca apoyes la plancha ni vapor directo sobre el arte DTF o serigrafía.</p>
-            </div>
+        <div class="care-grid">
+          <div class="care-card">
+            <div class="care-emoji">🔄</div>
+            <h4>Lava del revés</h4>
+            <p>Voltea siempre la polera y el short para proteger el estampado durante el lavado.</p>
+          </div>
+          <div class="care-card">
+            <div class="care-emoji">💧</div>
+            <h4>Agua fría o tibia</h4>
+            <p>Usa detergente suave y evita cloro o lavandina sobre el diseño.</p>
+          </div>
+          <div class="care-card">
+            <div class="care-emoji">🌤️</div>
+            <h4>Secado a la sombra</h4>
+            <p>Cuida la suavidad del algodón evitando secadora caliente y sol directo prolongado.</p>
+          </div>
+          <div class="care-card">
+            <div class="care-emoji">🧺</div>
+            <h4>Plancha del revés</h4>
+            <p>Temperatura baja y nunca apoyes la plancha directamente sobre el estampado.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Políticas, Ubicación y Confianza -->
-    <section id="politicas" style="padding-top:10px;">
+    <section id="politicas" style="padding-top:16px;">
       <div class="container">
         <div class="trust-grid">
           <div class="trust-card">
             <h4>📍 Ubicación y Envíos</h4>
-            <p>Av. 3 Pasos al Frente, Octavo Anillo, Barrio La Pradera, Santa Cruz de la Sierra. Recojo coordinado y envíos a domicilio.</p>
+            <p>Av. 3 Pasos al Frente, Octavo Anillo, Barrio La Pradera, Santa Cruz. Recojo coordinado y envíos a domicilio.</p>
             <a
               href="https://www.google.com/maps/place/SumaKhuchi/@-17.8022689,-63.1046725,19z/data=!4m6!3m5!1s0x93f1efaf8134e34d:0xba97f05494357d13!8m2!3d-17.8018573!4d-63.1031404!16s%2Fg%2F11yzz6qps7?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
               target="_blank"
@@ -841,7 +969,7 @@
           </div>
           <div class="trust-card">
             <h4>💳 Pago fácil y seguro</h4>
-            <p>Aceptamos pago por QR bancario y opción de pago contraentrega según zona de cobertura.</p>
+            <p>Aceptamos pago por QR bancario y opción contraentrega según zona de cobertura.</p>
           </div>
           <div class="trust-card">
             <h4>🔄 Cambio de talla</h4>
@@ -849,7 +977,7 @@
           </div>
           <div class="trust-card">
             <h4>📲 Atención directa</h4>
-            <p>Te asesoramos con medidas y fotos reales al <strong>WhatsApp 76022104</strong>.</p>
+            <p>Te asesoramos con fotos reales y stock al instante por <strong>WhatsApp 76022104</strong>.</p>
           </div>
         </div>
       </div>
@@ -860,15 +988,15 @@
     <div class="container">
       <div class="footer-wrap">
         <div>
-          <strong class="brand-font" style="color:#fff; font-size:1.1rem;">InSPiKids · Urban Kids</strong><br />
-          <span>📍 Av. 3 Pasos al Frente, Octavo Anillo, Barrio La Pradera · Santa Cruz de la Sierra, Bolivia</span>
+          <strong class="brand-font" style="color:#fff; font-size:1.25rem; font-weight:900;">InSPiKids · Urban Kids</strong><br />
+          <span style="opacity:0.9;">📍 Av. 3 Pasos al Frente, Octavo Anillo, Barrio La Pradera · Santa Cruz de la Sierra</span>
         </div>
         <div>
-          <a id="footerWaBtn" target="_blank" rel="noopener" style="color:#fff; font-weight:700;">WhatsApp: +591 76022104</a>
+          <a id="footerWaBtn" class="btn btn-wa" target="_blank" rel="noopener">WhatsApp: +591 76022104</a>
         </div>
       </div>
-      <div style="opacity:0.7; font-size:0.8rem;">
-        © 2026 InSPiKids · Urban Kids. Todos los precios están expresados en bolivianos (Bs) y son referenciales sujetos a confirmación de stock.
+      <div style="opacity:0.78; font-size:0.82rem; text-align:center;">
+        © 2026 InSPiKids · Urban Kids. Precios expresados en bolivianos (Bs), sujetos a confirmación de stock.
       </div>
     </div>
   </footer>
@@ -877,13 +1005,13 @@
   <div class="drawer-backdrop" id="cartDrawer">
     <div class="drawer">
       <div class="drawer-head">
-        <h3>Tu Pedido</h3>
+        <h3>Tu Carrito</h3>
         <button class="qty-btn" id="closeCartBtn">✕</button>
       </div>
       <div class="cart-items" id="cartItems"></div>
-      <div style="border-top:1px solid var(--line); padding-top:14px; display:grid; gap:10px;">
-        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.05rem;">
-          <span>Subtotal estimado:</span>
+      <div style="border-top:1.5px solid var(--line); padding-top:16px; display:grid; gap:12px;">
+        <div style="display:flex; justify-content:space-between; font-family:'Nunito',sans-serif; font-weight:900; font-size:1.15rem;">
+          <span>Total estimado:</span>
           <span id="cartTotal">Bs 0</span>
         </div>
         <button class="btn btn-wa" id="checkoutWaBtn" style="width:100%;">
@@ -899,14 +1027,10 @@
   </a>
 
   <script>
-    // =========================================================================
-    // CONFIGURACIÓN EDITABLE DE INSPIKIDS (Modifica aquí precios o rutas)
-    // =========================================================================
     const CONFIG = {
       whatsappNumber: "59176022104",
       brandName: "InSPiKids · Urban Kids",
       currency: "Bs",
-      personalizationFee: 25,
       locationText: "Av. 3 Pasos al Frente, Octavo Anillo, Barrio La Pradera, Santa Cruz",
       products: [
         {
@@ -915,7 +1039,7 @@
           name: "Modelo Roblox · Crema",
           badge: "Edición Navidad",
           color: "Crema / Hueso",
-          description: "Polera oversize con logo pirámide al frente, estampado gamer en la espalda y opción de short o conjunto completo en caja oficial InSpKids.",
+          description: "Polera oversize con diseño frontal minimalista, estampado gamer en la espalda y opción de short o conjunto completo en caja oficial InSPiKids.",
           prices: { polera: 120, short: 45, conjunto: 150 },
           sizes: ["2", "4", "6", "8"],
           images: [
@@ -928,10 +1052,10 @@
         {
           id: "doomsday-pistacho",
           category: "doomsday",
-          name: "Modelo Doomsday · Verde Pistacho",
+          name: "Modelo Doomsday · Pistacho",
           badge: "Nuevo Ingreso",
           color: "Verde Pistacho",
-          description: "Corte oversize en algodón suave con logo Doomsday al frente, máscara metálica en la espalda inferior derecha y opción de short o conjunto completo en caja oficial.",
+          description: "Corte oversize en algodón suave con logo Doomsday al frente, detalle metálico en la espalda y opción de short o conjunto completo en caja oficial.",
           prices: { polera: 120, short: 45, conjunto: 150 },
           sizes: ["2", "4", "6", "8"],
           images: [
@@ -961,7 +1085,7 @@
 
     const productState = {};
     CONFIG.products.forEach((p) => {
-      productState[p.id] = { imgIdx: 0, variant: "conjunto", size: "6", customName: "" };
+      productState[p.id] = { imgIdx: 0, variant: "conjunto", size: "6" };
     });
 
     let cart = [];
@@ -980,8 +1104,9 @@
 
       grid.innerHTML = list.map((p) => {
         const st = productState[p.id];
-        const unitPrice = p.prices[st.variant] + (st.customName.trim() ? CONFIG.personalizationFee : 0);
+        const unitPrice = p.prices[st.variant];
         const activeImg = p.images[st.imgIdx].src;
+        const directMsg = `Hola InSPiKids! Me interesa: ${p.name} (${VARIANT_LABELS[st.variant]}), Talla ${st.size}. ¿Tienen stock?`;
 
         return `
           <article class="product-card" data-id="${p.id}">
@@ -1000,14 +1125,14 @@
               <div class="product-title-row">
                 <div>
                   <h3>${p.name}</h3>
-                  <small style="color:var(--muted); font-weight:600;">Color: ${p.color}</small>
+                  <span class="product-color">Color: ${p.color}</span>
                 </div>
-                <div class="price">${CONFIG.currency} ${unitPrice}</div>
+                <div class="price-pill-card">${CONFIG.currency} ${unitPrice}</div>
               </div>
               <p class="product-desc">${p.description}</p>
 
               <div>
-                <span class="selector-label">Presentación</span>
+                <span class="selector-label">Elige la presentación</span>
                 <div class="option-row">
                   <button class="opt-btn ${st.variant === "polera" ? "active" : ""}" onclick="setVariant('${p.id}','polera')">
                     Polera · ${CONFIG.currency} ${p.prices.polera}
@@ -1022,7 +1147,7 @@
               </div>
 
               <div>
-                <span class="selector-label">Talla Oversize</span>
+                <span class="selector-label">Talla oversize</span>
                 <div class="option-row">
                   ${p.sizes.map((s) => `
                     <button class="opt-btn ${st.size === s ? "active" : ""}" onclick="setSize('${p.id}','${s}')">T${s}</button>
@@ -1030,22 +1155,10 @@
                 </div>
               </div>
 
-              <div>
-                <span class="selector-label">Nombre en DTF (opcional +${CONFIG.currency} ${CONFIG.personalizationFee})</span>
-                <input
-                  class="custom-input"
-                  type="text"
-                  maxlength="16"
-                  placeholder="Ej: Mateo, Lucas..."
-                  value="${st.customName}"
-                  oninput="setCustomName('${p.id}', this.value)"
-                />
-              </div>
-
               <div class="product-actions">
-                <button class="btn btn-dark" onclick="addToCart('${p.id}')">Agregar al carrito</button>
-                <a class="btn btn-wa" href="${waUrl(`Hola InSPiKids! Me interesa: ${p.name} (${VARIANT_LABELS[st.variant]}), Talla ${st.size}${st.customName.trim() ? `, Personalizado: ${st.customName.trim()}` : ""}. ¿Tienen stock?`)}" target="_blank" rel="noopener">
-                  Pedir ahora
+                <button class="btn btn-primary" onclick="addToCart('${p.id}')">Agregar al carrito</button>
+                <a class="btn btn-wa" href="${waUrl(directMsg)}" target="_blank" rel="noopener">
+                  Pedir por WhatsApp
                 </a>
               </div>
             </div>
@@ -1058,22 +1171,12 @@
     window.setImg = (id, idx) => { productState[id].imgIdx = idx; renderProducts(currentFilter); };
     window.setVariant = (id, v) => { productState[id].variant = v; renderProducts(currentFilter); };
     window.setSize = (id, s) => { productState[id].size = s; renderProducts(currentFilter); };
-    window.setCustomName = (id, val) => {
-      productState[id].customName = val;
-      const card = document.querySelector(`.product-card[data-id="${id}"]`);
-      const p = CONFIG.products.find((x) => x.id === id);
-      if (card && p) {
-        const unitPrice = p.prices[productState[id].variant] + (val.trim() ? CONFIG.personalizationFee : 0);
-        card.querySelector(".price").textContent = `${CONFIG.currency} ${unitPrice}`;
-      }
-    };
 
     window.addToCart = (id) => {
       const p = CONFIG.products.find((x) => x.id === id);
       const st = productState[id];
-      const nameClean = st.customName.trim();
-      const price = p.prices[st.variant] + (nameClean ? CONFIG.personalizationFee : 0);
-      const key = `${id}|${st.variant}|${st.size}|${nameClean}`;
+      const price = p.prices[st.variant];
+      const key = `${id}|${st.variant}|${st.size}`;
       const existing = cart.find((i) => i.key === key);
       if (existing) {
         existing.qty += 1;
@@ -1083,7 +1186,6 @@
           name: p.name,
           variant: VARIANT_LABELS[st.variant],
           size: st.size,
-          customName: nameClean,
           price,
           qty: 1
         });
@@ -1105,13 +1207,13 @@
       document.getElementById("cartTotal").textContent = `${CONFIG.currency} ${total}`;
       const box = document.getElementById("cartItems");
       if (!cart.length) {
-        box.innerHTML = `<p style="color:var(--muted); text-align:center; padding:30px 10px;">Tu carrito está vacío. Agrega una polera, short o conjunto InSPiKids.</p>`;
+        box.innerHTML = `<p style="color:var(--muted); text-align:center; padding:36px 12px;">Tu carrito está vacío. Agrega una polera, short o conjunto InSPiKids.</p>`;
         return;
       }
       box.innerHTML = cart.map((i, idx) => `
         <div class="cart-item">
           <strong>${i.name}</strong>
-          <div style="color:var(--muted);">${i.variant} · Talla ${i.size}${i.customName ? ` · DTF: "${i.customName}"` : ""}</div>
+          <div style="color:var(--muted);">${i.variant} · Talla ${i.size}</div>
           <div class="qty-row">
             <div style="display:flex; align-items:center; gap:8px;">
               <button class="qty-btn" onclick="updateQty(${idx}, -1)">−</button>
@@ -1133,15 +1235,6 @@
       });
     });
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
-      });
-    });
-
     document.getElementById("openCartBtn").addEventListener("click", () =>
       document.getElementById("cartDrawer").classList.add("open")
     );
@@ -1155,7 +1248,7 @@
     document.getElementById("checkoutWaBtn").addEventListener("click", () => {
       if (!cart.length) return;
       const lines = cart.map((i) =>
-        `• ${i.qty}x ${i.name} (${i.variant}, Talla ${i.size}${i.customName ? `, Nombre DTF: ${i.customName}` : ""}) - ${CONFIG.currency} ${i.price * i.qty}`
+        `• ${i.qty}x ${i.name} (${i.variant}, Talla ${i.size}) - ${CONFIG.currency} ${i.price * i.qty}`
       );
       const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
       const msg = `Hola InSPiKids! Quiero confirmar este pedido en caja oficial:\n\n${lines.join("\n")}\n\nTotal estimado: ${CONFIG.currency} ${total}\nUbicación/Recojo ref.: ${CONFIG.locationText}\n¿Me confirman stock y envío?`;

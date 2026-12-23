@@ -89,7 +89,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 10px 0;
+      padding: 8px 0;
     }
     .logo-link {
       display: flex;
@@ -97,7 +97,7 @@
       gap: 10px;
     }
     .logo-img {
-      height: 58px;
+      height: 76px;
       width: auto;
       object-fit: contain;
       border-radius: 12px;
@@ -108,7 +108,7 @@
       gap: 4px;
       font-family: "Nunito", sans-serif;
       font-weight: 900;
-      font-size: 1.4rem;
+      font-size: 1.55rem;
       color: var(--ink);
     }
     nav {
@@ -334,7 +334,7 @@
       font-weight: 600;
     }
 
-    /* Franja de valor inmediato (estilo tiendas top) */
+    /* Franja de valor inmediato */
     .value-bar {
       background: var(--surface);
       border-top: 1px solid var(--line);
@@ -580,6 +580,11 @@
       margin-top: auto;
       padding-top: 6px;
     }
+    .product-actions .btn {
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      box-shadow: 0 6px 14px rgba(30, 58, 90, 0.12);
+    }
 
     /* Sección Caja Oficial estilo editorial cálido-celeste */
     .box-section { padding: 36px 0; }
@@ -694,7 +699,7 @@
       color: var(--muted);
     }
 
-    /* Ubicación y Confianza (3 columnas equilibradas, sin cambio de talla) */
+    /* Ubicación y Confianza (3 columnas equilibradas) */
     .trust-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -830,7 +835,7 @@
     @media (max-width: 560px) {
       .value-grid, .care-grid { grid-template-columns: 1fr; }
       .product-actions { grid-template-columns: 1fr; }
-      .logo-img { height: 48px; }
+      .logo-img { height: 62px; }
       .nav-actions .btn-wa { display: none; }
       section { padding: 52px 0; }
     }
@@ -1066,7 +1071,7 @@
       </div>
     </section>
 
-    <!-- Ubicación y Confianza (3 tarjetas) -->
+    <!-- Ubicación y Confianza -->
     <section id="politicas" style="padding-top:16px;">
       <div class="container">
         <div class="trust-grid">
